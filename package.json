@@ -17,5 +17,9 @@
     "url": "https://github.com/Just10-ui/Store-Management-System/issues"
   },
   "homepage": "https://github.com/Just10-ui/Store-Management-System#readme",
-  "description": ""
+  "description": "",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1"
+  }
 }
