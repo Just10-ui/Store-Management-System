@@ -25,7 +25,7 @@ const signup = async (req, res) => {
                 }));
 
             } catch (error) {
-
+                console.error(error.cause);
                 res.writeHead(error.cause.code, JSON_HEADER);
 
                 return res.end(JSON.stringify({
