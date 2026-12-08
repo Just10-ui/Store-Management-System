@@ -18,4 +18,14 @@ const invalidEmailError = {
     message: 'Invalid email address.'
 };
 
-module.exports = { emailExistError, emailNotAStringError, invalidEmailError };
+const InvalidPasswordError = {
+    field: 'password',
+    code: 400
+};
+
+const hashPasswordError = {
+    field: 'password',
+    code: 400
+}
+
+module.exports = { emailExistError, emailNotAStringError, invalidEmailError, InvalidPasswordError, hashPasswordError };

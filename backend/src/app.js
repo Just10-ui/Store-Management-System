@@ -1,4 +1,4 @@
-const router = require("./src/routes/router");
+const router = require("./routes/router");
 
 const app = (req, res) => {
     const url = new URL(req.url, `http://${req.headers.host}`);

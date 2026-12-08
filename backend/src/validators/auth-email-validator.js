@@ -11,7 +11,7 @@ const emailValidation = (email) => {
         return invalidEmailError;
     };
 
-    return false;
+    return 'Valid email';
 };
 
 module.exports = emailValidation;

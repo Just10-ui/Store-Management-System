@@ -1,3 +1,4 @@
+const { createUser } = require("../models/auth-models");
 const { registerUser } = require("../services/auth-service");
 const JSON_HEADER = { 'Content-Type': 'application/json' };
 
@@ -14,18 +15,24 @@ const signup = async (req, res) => {
             try {
 
                 const userData = JSON.parse(body);
-                const user = await registerUser(userData);
+                const { username, email, password, salt, hashedPassword} = await registerUser(userData);
+
+                await createUser(username, email, hashedPassword);
 
                 res.writeHead(201, JSON_HEADER);
 
                 return res.end(JSON.stringify({
                     success: true,
                     message: 'User registered successfully',
-                    new_user: user
+                    username: username,
+                    user_email: email,
+                    user_password: password,
+                    salt: salt,
+                    password_hash:  hashedPassword
                 }));
 
             } catch (error) {
-                console.error(error.cause);
+                console.log(error);
                 res.writeHead(error.cause.code, JSON_HEADER);
 
                 return res.end(JSON.stringify({
