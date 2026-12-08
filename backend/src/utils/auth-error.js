@@ -26,6 +26,12 @@ const InvalidPasswordError = {
 const hashPasswordError = {
     field: 'password',
     code: 400
+};
+
+const emailDoesNotExitError = {
+    field: 'email',
+    code: 409,
+    message: 'Email does not have an account.'
 }
 
-module.exports = { emailExistError, emailNotAStringError, invalidEmailError, InvalidPasswordError, hashPasswordError };
+module.exports = { emailExistError, emailNotAStringError, invalidEmailError, InvalidPasswordError, hashPasswordError, emailDoesNotExitError };

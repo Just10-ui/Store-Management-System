@@ -1,5 +1,5 @@
 const { findUserByEmail } = require("../models/auth-models");
-const { emailExistError } = require("../utils/auth-error");
+const { emailExistError, emailDoesNotExitError } = require("../utils/auth-error");
 const hashPassword = require("../utils/hash-password");
 const emailValidation = require("../validators/auth-email-validator");
 const passwordValidation = require("../validators/auth-password-validator");
@@ -36,4 +36,17 @@ const registerUser = async (userData) => {
     return userData;
 };
 
-module.exports = { registerUser };
+const verifyUser = async (userData) => {
+    const { email, password } = userData;
+    const findUserWithEmail = await findUserByEmail(email);
+
+    if (!findUserWithEmail) {
+        throw new Error('Email validation failed', {
+            cause: emailDoesNotExitError
+        });
+    };
+
+    return findUserWithEmail;
+}
+
+module.exports = { registerUser, verifyUser };
