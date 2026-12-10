@@ -1,12 +1,7 @@
 const { createServer } = require('node:http');
 const app = require('./app');
-const path = require('node:path');
 
-require('dotenv').config({
-    path: path.join(__dirname, '../.env')
-});
-
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 3000;
 const server = createServer(app);
 
 server.listen(PORT, () => {

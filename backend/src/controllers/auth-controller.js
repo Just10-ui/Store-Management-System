@@ -3,50 +3,34 @@ const { registerUser } = require("../services/auth-service");
 const JSON_HEADER = { 'Content-Type': 'application/json' };
 
 const signup = async (req, res) => {
-    try {
+    let body = '';
 
-      let body = '';
-      
-      req.on('data', chunk => {
+    req.on('data', chunk => {
         body += chunk;
-      });
-      
-      req.on('end', async () => {
-        try {
+    });
 
+    req.on('end', async () => {
+        try {
             const userData = JSON.parse(body);
             const { username, email, password } = await registerUser(userData);
 
-            res.writeHead(200, JSON_HEADER);
-
+            res.writeHead(201, JSON_HEADER);
             return res.end(JSON.stringify({
-                success: 'User signed up'
+                success: 'User signed-up successfully',
+                username: username,
+                email: email,
+                pasword: password
             }));
-
         } catch (error) {
-
             console.log(error);
 
-            res.writeHead(409, JSON_HEADER);
-
+            res.writeHead(error.cause.code || 500, JSON_HEADER);
             return res.end(JSON.stringify({
-                error: 'email invalid'
+                field: error.cause.field || 'Server',
+                message: error.message || 'Server stopped running.'
             }));
-
         }
-      });
-
-    } catch (error) {
-
-        console.log(error);
-
-        res.writeHead(500, JSON_HEADER);
-
-        return res.end(JSON.stringify({
-            error: 'Server stopped running'
-        }));
-
-    };
+    });
 };
 
 module.exports = { signup };
