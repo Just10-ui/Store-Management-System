@@ -6,4 +6,12 @@ const findUserByEmail = async (email) => {
     return result.rows[0];
 };
 
-module.exports = { findUserByEmail };
+const createUser = async (userData) => {
+    const { username, email, password } = userData;
+    const result = await pool.query('INSERT INTO users (username, email, password_hash) VALUES ($1, $2, $3) RETURNING *', [username, email, password]);
+
+    return result.rows[0];
+
+};
+
+module.exports = { findUserByEmail, createUser };

@@ -1,3 +1,4 @@
+const { createUser } = require("../models/auth-models");
 const { registerUser } = require("../services/auth-service");
 
 const JSON_HEADER = { 'Content-Type': 'application/json' };
@@ -13,6 +14,8 @@ const signup = async (req, res) => {
         try {
             const userData = JSON.parse(body);
             const { username, email, password } = await registerUser(userData);
+            
+            await createUser(userData);
 
             res.writeHead(201, JSON_HEADER);
             return res.end(JSON.stringify({
@@ -27,7 +30,8 @@ const signup = async (req, res) => {
             res.writeHead(error.cause.code || 500, JSON_HEADER);
             return res.end(JSON.stringify({
                 field: error.cause.field || 'Server',
-                message: error.message || 'Server stopped running.'
+                error: error.message || 'Server error',
+                message: error.cause.message || 'Server stopped running'
             }));
         }
     });

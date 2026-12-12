@@ -1,0 +1,1 @@
+1. Add a signup feature with validation and hashing
